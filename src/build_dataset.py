@@ -388,17 +388,17 @@ if __name__ == "__main__":
 
     # TRAIN
     train = build_split(RAW_TRAIN, "train", pf_layer, bs_layer, sc_layer, knn_layer)
-    out_train = OUT_DIR / "train.csv"
-    train.to_csv(out_train, index=False)
-    print(f"\n✓ train.csv → {out_train}")
+    out_train = OUT_DIR / "train.parquet"
+    train.to_parquet(out_train, index=False)
+    print(f"\n✓ train.parquet → {out_train}")
     print(f"  filas: {len(train):,} | pozos: {train['well'].nunique()}")
     print(f"  columnas: {len(train.columns)}")
     print(f"  target — media: {train['target'].mean():.2f}  std: {train['target'].std():.2f}")
 
     # TEST
     test = build_split(RAW_TEST, "test", pf_layer, bs_layer, sc_layer, knn_layer)
-    out_test = OUT_DIR / "test.csv"
-    test.to_csv(out_test, index=False)
-    print(f"\n✓ test.csv → {out_test}")
+    out_test = OUT_DIR / "test.parquet"
+    test.to_parquet(out_test, index=False)
+    print(f"\n✓ test.parquet → {out_test}")
     print(f"  filas: {len(test):,} | pozos: {test['well'].nunique()}")
     print(f"  columnas: {len(test.columns)}")
